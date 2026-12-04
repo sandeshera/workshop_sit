@@ -7,15 +7,20 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 
 # --------------------------------------------
-# 1. Load the saved Machine Learning model
+# 1. Load the saved Machine Learning model  
 # --------------------------------------------
 
 # Get the folder where this app.py file is located
-model_path = r"C:\Aiml_workshop_sit\Class_execution\day2_machinelearning\hours_regression\models\house_price_model.joblib"
+#model_path = r"C:\Aiml_workshop_sit\Class_execution\day2_machinelearning\hours_regression\models\house_price_model.joblib"
+# Get the folder where this app.py file is located
+BASE_DIR = Path(__file__).resolve().parent
 
+# Create the complete path to the trained model
+model_path = BASE_DIR / "models" / "house_price_model.joblib"
 # Load the trained model
 model = joblib.load(model_path)
 
